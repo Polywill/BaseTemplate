@@ -1,0 +1,72 @@
+<section class="portfolio-demo" aria-labelledby="portfolio-demo-title">
+  <h2 id="portfolio-demo-title" class="portfolio-demo__title">Portfolio images</h2>
+  <p class="portfolio-demo__hint">
+    Images are saved under <code class="portfolio-demo__code">backend/data/uploads/</code> (gitignored). Metadata lives in SQLite;
+    the page loads them via <code class="portfolio-demo__code">GET /api/portfolio</code> and
+    <code class="portfolio-demo__code">&lt;img src="/media/…"&gt;</code> through the dev proxy.
+  </p>
+
+  <form class="portfolio-demo__upload" (submit)="$event.preventDefault(); upload($event)">
+    <span class="portfolio-demo__label">Upload image (JPEG, PNG, GIF, WebP · max 5 MB)</span>
+    <div class="portfolio-demo__row">
+      <input
+        class="portfolio-demo__file"
+        type="file"
+        accept="image/jpeg,image/png,image/gif,image/webp"
+        (change)="onFileSelected($event)"
+        required
+      />
+    </div>
+    <div class="portfolio-demo__row">
+      <input
+        class="portfolio-demo__input"
+        type="text"
+        maxlength="200"
+        placeholder="Caption (optional)"
+        [value]="uploadTitle()"
+        (input)="onTitleInput($event)"
+      />
+      <button type="submit" class="portfolio-demo__btn portfolio-demo__btn--primary">Upload</button>
+    </div>
+  </form>
+
+  @switch (portfolio.status()) {
+    @case ('loading') {
+      <p class="portfolio-demo__status" role="status">Loading gallery…</p>
+    }
+    @case ('error') {
+      <p class="portfolio-demo__error" role="alert">Could not load portfolio. Is the API running?</p>
+    }
+    @default {
+      <ul class="portfolio-demo__grid">
+        @for (row of portfolio.value(); track row.id) {
+          <li class="portfolio-demo__card">
+            <div class="portfolio-demo__thumb">
+              <img
+                class="portfolio-demo__img"
+                [src]="row.image_url"
+                [alt]="row.title || 'Portfolio image'"
+                width="320"
+                height="200"
+                loading="lazy"
+              />
+            </div>
+            @if (row.title) {
+              <p class="portfolio-demo__caption">{{ row.title }}</p>
+            }
+            <button
+              type="button"
+              class="portfolio-demo__btn portfolio-demo__btn--danger"
+              [attr.aria-label]="'Remove image' + (row.title ? ': ' + row.title : '')"
+              (click)="remove(row.id)"
+            >
+              Remove
+            </button>
+          </li>
+        } @empty {
+          <li class="portfolio-demo__empty">No images yet — upload one above.</li>
+        }
+      </ul>
+    }
+  }
+</section>

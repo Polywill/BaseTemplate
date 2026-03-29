@@ -1,0 +1,51 @@
+<section class="items-demo" aria-labelledby="items-demo-title">
+  <h2 id="items-demo-title" class="items-demo__title">SQLite demo</h2>
+  <p class="items-demo__hint">
+    Items are stored in <code class="items-demo__code">backend/data/app.db</code> (SQLModel + SQLite). Reload the page and data persists.
+  </p>
+
+  <form class="items-demo__form" (submit)="$event.preventDefault(); addItem()">
+    <label class="items-demo__label" for="items-demo-input">New item</label>
+    <div class="items-demo__row">
+      <input
+        id="items-demo-input"
+        class="items-demo__input"
+        type="text"
+        maxlength="200"
+        [value]="draftTitle()"
+        (input)="onDraftInput($event)"
+        placeholder="e.g. Buy milk"
+        autocomplete="off"
+      />
+      <button type="submit" class="items-demo__btn items-demo__btn--primary">Add</button>
+    </div>
+  </form>
+
+  @switch (items.status()) {
+    @case ('loading') {
+      <p class="items-demo__status" role="status">Loading items…</p>
+    }
+    @case ('error') {
+      <p class="items-demo__error" role="alert">Could not load items. Is the API running?</p>
+    }
+    @default {
+      <ul class="items-demo__list">
+        @for (row of items.value(); track row.id) {
+          <li class="items-demo__item">
+            <span class="items-demo__item-title">{{ row.title }}</span>
+            <button
+              type="button"
+              class="items-demo__btn items-demo__btn--danger"
+              [attr.aria-label]="'Delete ' + row.title"
+              (click)="removeItem(row.id)"
+            >
+              Remove
+            </button>
+          </li>
+        } @empty {
+          <li class="items-demo__empty">No items yet — add one above.</li>
+        }
+      </ul>
+    }
+  }
+</section>

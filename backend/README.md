@@ -4,6 +4,23 @@ Minimal API for local development with the Angular app.
 
 HTTP endpoints are split across modules under [`routers/`](routers/) using FastAPI **`APIRouter`** (same general idea as multiple C# API controllers). [`main.py`](main.py) creates the app, configures middleware, and **`include_router()`** for each module.
 
+### Persistence (SQLite + SQLModel)
+
+- **ORM**: [SQLModel](https://sqlmodel.tiangolo.com/) (SQLAlchemy + Pydantic) — fits FastAPI well.
+- **Database file**: `data/app.db` (created on first run). The file is **gitignored**; only your machine keeps the data.
+- **Routes**: `GET/POST /api/items`, `DELETE /api/items/{id}` — see [`routers/items.py`](routers/items.py) and [`models/item.py`](models/item.py).
+
+For production or team setups, consider hosted Postgres (Neon, Supabase, etc.) instead of SQLite; the router/service pattern stays the same, only the connection string and driver change.
+
+### Portfolio-style images (disk + metadata)
+
+- **Uploads**: `POST /api/portfolio` (multipart: `file` + optional `title` form field). Files go to `data/uploads/` with a random name; only JPEG, PNG, GIF, WebP up to **5 MB**.
+- **List**: `GET /api/portfolio` returns JSON including `image_url` paths like `/media/{file}`.
+- **Serving files**: FastAPI mounts **`StaticFiles`** at **`/media`**. With the Angular dev proxy, use the same `/media/...` URL in `<img src>` (see root `frontend/proxy.conf.json`).
+- **Delete**: `DELETE /api/portfolio/{id}` removes the DB row and the file on disk.
+
+For production, move uploads to object storage (S3, R2, etc.) and store **HTTPS URLs** in the database instead of local paths.
+
 ## Setup
 
 ```bash

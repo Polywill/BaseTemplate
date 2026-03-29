@@ -30,7 +30,7 @@ npm install
 npm start
 ```
 
-Open [http://localhost:4200](http://localhost:4200). The dev server uses the **application builder** with **HMR** for component **SCSS** changes (global `styles.scss` edits may still trigger a full reload). The home page **API demo** calls `GET /api/hello` via the proxy (start the backend or use `npm run dev` from the repo root).
+Open [http://localhost:4200](http://localhost:4200). The dev server uses the **application builder** with **HMR** for component **SCSS** changes (global `styles.scss` edits may still trigger a full reload). Demos on the home page: **API hello**, **SQLite items**, and **portfolio images** (uploads on disk under `backend/data/uploads/` + metadata in SQLite; `/api` and `/media` are proxied to the API).
 
 - **Zoneless**: `provideZonelessChangeDetection()` in `src/app/app.config.ts`. Prefer **signals**, `AsyncPipe`, or explicit APIs when integrating async work—see the [Angular zoneless guide](https://angular.dev/guide/zoneless).
 - **Styles**: Global tokens in `src/styles/` (`@use` / partials). Example **BEM** + nesting in `src/app/signal-demo/signal-demo.scss`.
