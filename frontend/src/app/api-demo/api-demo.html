@@ -1,0 +1,35 @@
+<section class="api-demo" aria-labelledby="api-demo-title">
+  <h2 id="api-demo-title" class="api-demo__title">API demo</h2>
+  <p class="api-demo__hint">
+    Calls <code class="api-demo__code">GET /api/hello</code> via the dev-server proxy (backend on port 8000). Run
+    <code class="api-demo__code">npm run dev</code> or start the API separately.
+  </p>
+
+  @switch (hello.status()) {
+    @case ('loading') {
+      <p class="api-demo__status api-demo__status--loading" role="status">Loading…</p>
+    }
+    @case ('reloading') {
+      <p class="api-demo__status api-demo__status--loading" role="status">Refreshing…</p>
+    }
+    @case ('error') {
+      <div class="api-demo__error" role="alert">
+        <p class="api-demo__error-text">Request failed.</p>
+        <pre class="api-demo__error-detail">{{ hello.error() | json }}</pre>
+        <button type="button" class="api-demo__btn api-demo__btn--primary" (click)="retry()">Retry</button>
+      </div>
+    }
+    @case ('resolved') {
+      @if (hello.hasValue()) {
+        <p class="api-demo__response">
+          <span class="api-demo__label">Response</span>
+          <span class="api-demo__message">{{ hello.value().message }}</span>
+        </p>
+        <button type="button" class="api-demo__btn" (click)="retry()">Fetch again</button>
+      }
+    }
+    @default {
+      <p class="api-demo__status">Idle</p>
+    }
+  }
+</section>

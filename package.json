@@ -2,9 +2,13 @@
   "name": "base-template",
   "private": true,
   "scripts": {
-    "prepare": "husky"
+    "prepare": "husky",
+    "dev": "concurrently -k -n fe,be -c blue,magenta \"npm run dev:fe\" \"npm run dev:be\"",
+    "dev:fe": "npm run start --prefix frontend",
+    "dev:be": "cd backend && .venv/bin/python -m uvicorn main:app --reload --host 127.0.0.1 --port 8000"
   },
   "devDependencies": {
+    "concurrently": "^9.1.2",
     "husky": "^9.1.7",
     "lint-staged": "^15.5.1"
   }

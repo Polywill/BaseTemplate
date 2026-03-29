@@ -1,6 +1,8 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from routers import hello as hello_router
+
 app = FastAPI(title="Base template API", version="0.1.0")
 
 app.add_middleware(
@@ -14,12 +16,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(hello_router.router)
+
 
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
-
-
-@app.get("/api/hello")
-def hello() -> dict[str, str]:
-    return {"message": "Hello from FastAPI"}
