@@ -1,0 +1,16 @@
+<section class="signal-demo" aria-labelledby="signal-demo-title">
+  <h2 id="signal-demo-title" class="signal-demo__title">Signals + zoneless</h2>
+  <p class="signal-demo__hint">
+    Edit <code class="signal-demo__code">signal-demo.scss</code> and save — styles hot-reload without a full refresh.
+  </p>
+  <div class="signal-demo__counter">
+    <span class="signal-demo__value">{{ count() }}</span>
+    <span class="signal-demo__meta">(doubled: {{ doubled() }})</span>
+  </div>
+  <div class="signal-demo__actions">
+    <button type="button" class="signal-demo__btn signal-demo__btn--primary" (click)="increment()">
+      Increment
+    </button>
+    <button type="button" class="signal-demo__btn" (click)="decrement()">Decrement</button>
+  </div>
+</section>
